@@ -23,4 +23,22 @@
             <property name="eclipselink.logging.parameters" value="false"/>
         </properties>
     </persistence-unit>
+
+    <persistence-unit name="lab3" transaction-type="RESOURCE_LOCAL">
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+        <class>ru.itmo.is.model.Coordinates</class>
+        <class>ru.itmo.is.model.Discipline</class>
+        <class>ru.itmo.is.model.Location</class>
+        <class>ru.itmo.is.model.Person</class>
+        <class>ru.itmo.is.model.LabWork</class>
+        <class>ru.itmo.is.model.ZonedDateTimeConverter</class>
+
+        <properties>
+            <property name="jboss.as.jpa.managed" value="false"/> <!-- Отключаем встроенный JPA-пул -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="none"/> <!-- Не генерить SQL -->
+            <property name="eclipselink.weaving" value="false"/> <!-- Вызывал проблемы ранее --> 
+            <property name="eclipselink.logging.level.sql" value="FINE"/>
+            <property name="eclipselink.logging.parameters" value="false"/>
+        </properties>
+    </persistence-unit>
 </persistence>
