@@ -5,6 +5,9 @@ import com.zaxxer.hikari.HikariDataSource;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.inject.Disposes;
+import jakarta.enterprise.inject.Produces;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -37,8 +40,14 @@ public class JpaResources {
         }
     }
 
+    @Produces
+    @RequestScoped
     EntityManager openEntityManager() {
         return factory.createEntityManager();
+    }
+
+    void closeEntityManager(@Disposes EntityManager em) {
+        em.close();
     }
 
     @PreDestroy
