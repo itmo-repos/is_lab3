@@ -23,8 +23,10 @@ import java.util.Set;
 import ru.itmo.is.dto.LabWorkDetailsDto;
 import ru.itmo.is.dto.LabWorkDto;
 import ru.itmo.is.dto.PageDto;
+import ru.itmo.is.persistence.LogL2Cache;
 import ru.itmo.is.service.LabWorkService;
 
+@LogL2Cache
 @Path("/labworks")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)

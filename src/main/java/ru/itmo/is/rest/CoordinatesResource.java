@@ -16,8 +16,10 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import java.util.List;
 import ru.itmo.is.dto.CoordinatesDto;
+import ru.itmo.is.persistence.LogL2Cache;
 import ru.itmo.is.service.CoordinatesService;
 
+@LogL2Cache
 @Path("/coordinates")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)

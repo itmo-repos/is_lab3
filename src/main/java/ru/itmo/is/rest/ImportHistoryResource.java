@@ -19,6 +19,7 @@ import ru.itmo.is.exception.ConflictException;
 import ru.itmo.is.exception.FieldException;
 import ru.itmo.is.importfile.ImportFileReader;
 import ru.itmo.is.service.ImportHistoryService;
+import ru.itmo.is.persistence.LogL2Cache;
 import ru.itmo.is.service.ImportService;
 
 import java.io.InputStream;
@@ -27,6 +28,7 @@ import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+@LogL2Cache
 @Path("/imports")
 @Produces(MediaType.APPLICATION_JSON)
 @RequestScoped

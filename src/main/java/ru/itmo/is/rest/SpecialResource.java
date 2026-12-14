@@ -13,8 +13,10 @@ import java.util.List;
 import ru.itmo.is.dto.AverageDto;
 import ru.itmo.is.dto.GroupCountDto;
 import ru.itmo.is.dto.LabWorkDto;
+import ru.itmo.is.persistence.LogL2Cache;
 import ru.itmo.is.service.SpecialService;
 
+@LogL2Cache
 @Path("/special")
 @Produces(MediaType.APPLICATION_JSON)
 @RequestScoped
