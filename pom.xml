@@ -42,6 +42,12 @@
             <scope>runtime</scope>
         </dependency>
 
+        <dependency>
+            <groupId>org.infinispan</groupId>
+            <artifactId>infinispan-core</artifactId>
+            <version>16.3.3</version>
+        </dependency>
+
         <!-- API Jakarta Persistence есть уже в WildFly. -->
         <dependency>
             <groupId>org.eclipse.persistence</groupId>

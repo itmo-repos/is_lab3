@@ -21,6 +21,7 @@ case "${1:-}" in
         : "${LAB3_DB_USER:?Задайте LAB3_DB_USER}"
         : "${LAB3_DB_PASSWORD:?Задайте LAB3_DB_PASSWORD}"
         export LAB3_JDBC_URL LAB3_DB_USER LAB3_DB_PASSWORD
+        export LAB3_CACHE_STATS_LOG="${LAB3_CACHE_STATS_LOG:-false}"
 
         mkdir -p "$WF/standalone/log"
         nohup "$WF/bin/standalone.sh" -b 127.0.0.1 -bmanagement 127.0.0.1 \
