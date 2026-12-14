@@ -75,6 +75,7 @@ export default function ImportHistoryPage() {
                 <th scope="col">Статус</th>
                 <th scope="col">Пользователь</th>
                 <th scope="col">Добавлено объектов</th>
+                <th scope="col">Файл</th>
               </tr>
             </thead>
             <tbody>
@@ -84,6 +85,9 @@ export default function ImportHistoryPage() {
                   <td>{STATUS_LABELS[operation.status]}</td>
                   <td>{operation.username}</td>
                   <td>{operation.status === 'SUCCEEDED' ? operation.addedCount : '—'}</td>
+                  <td>
+                    {operation.fileAvailable ? <a href={`api/imports/${operation.id}/file`}>Скачать</a> : '—'}
+                  </td>
                 </tr>
               ))}
             </tbody>

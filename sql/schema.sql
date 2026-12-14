@@ -66,12 +66,17 @@ CREATE TABLE is_lab2_account (
 CREATE TABLE is_lab2_import_operation (
     id BIGSERIAL PRIMARY KEY,
     account_id BIGINT NOT NULL REFERENCES is_lab2_account (id),
-    status VARCHAR(9) NOT NULL CHECK (status IN ('SUCCEEDED', 'FAILED')),
+    status VARCHAR(9) NOT NULL CHECK (status IN ('PENDING', 'SUCCEEDED', 'FAILED')),
     added_count INTEGER,
+    file_key TEXT UNIQUE,
+    cleanup_after TIMESTAMPTZ NOT NULL DEFAULT (CURRENT_TIMESTAMP + INTERVAL '1 minute'),
+    CHECK (status <> 'PENDING' OR file_key IS NOT NULL),
     CHECK (
         (status = 'SUCCEEDED' AND added_count IS NOT NULL AND added_count >= 0)
-        OR (status = 'FAILED' AND added_count IS NULL)
+        OR (status IN ('PENDING', 'FAILED') AND added_count IS NULL)
     )
 );
 
 CREATE INDEX is_lab2_idx_import_account ON is_lab2_import_operation (account_id, id);
+CREATE INDEX is_lab2_idx_import_cleanup ON is_lab2_import_operation (cleanup_after, id)
+    WHERE status IN ('PENDING', 'FAILED') AND file_key IS NOT NULL;

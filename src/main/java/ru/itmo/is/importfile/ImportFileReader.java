@@ -26,7 +26,9 @@ public final class ImportFileReader {
     private ImportFileReader() {
     }
 
-    public static LabWorkRecord[] read(InputStream body) {
+    public record Upload(byte[] contents, LabWorkRecord[] records) {}
+
+    public static Upload read(InputStream body) {
         try {
             byte[] bytes = body.readNBytes(MAX_BYTES + 1);
             if (bytes.length > MAX_BYTES) {
@@ -42,7 +44,7 @@ public final class ImportFileReader {
                 if (records.length == 0) {
                     throw new FieldException("file", "Файл не содержит лабораторных работ");
                 }
-                return records;
+                return new Upload(bytes, records);
             }
         } catch (IOException | ClassNotFoundException e) {
             throw invalidFormat();

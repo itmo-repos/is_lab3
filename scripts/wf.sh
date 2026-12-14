@@ -22,6 +22,7 @@ case "${1:-}" in
         : "${LAB3_DB_PASSWORD:?Задайте LAB3_DB_PASSWORD}"
         export LAB3_JDBC_URL LAB3_DB_USER LAB3_DB_PASSWORD
         export LAB3_CACHE_STATS_LOG="${LAB3_CACHE_STATS_LOG:-false}"
+        export LAB3_IMPORT_DEMO="${LAB3_IMPORT_DEMO:-false}"
 
         storage_env="$HOME/.config/is-lab3/storage.env"
         if [[ -f "$storage_env" ]]; then
