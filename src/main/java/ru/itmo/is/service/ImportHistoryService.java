@@ -1,21 +1,23 @@
 package ru.itmo.is.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.Query;
-import jakarta.transaction.Transactional;
-import ru.itmo.is.auth.Account;
-import ru.itmo.is.dto.ImportOperationDto;
-
 import java.util.ArrayList;
 import java.util.List;
+import ru.itmo.is.auth.Account;
+import ru.itmo.is.dto.ImportOperationDto;
+import ru.itmo.is.persistence.TransactionRunner;
 
 @ApplicationScoped
 public class ImportHistoryService {
 
-    @PersistenceContext(unitName = "lab2")
+    @Inject
     EntityManager em;
+
+    @Inject
+    TransactionRunner transactions;
 
     public List<ImportOperationDto> list(Account account) {
         boolean admin = account.role() == Account.Role.ADMIN;
@@ -47,8 +49,10 @@ public class ImportHistoryService {
         return result;
     }
 
-    @Transactional(Transactional.TxType.MANDATORY)
     public ImportOperationDto recordSuccess(Account account, int count) {
+        if (!em.getTransaction().isActive()) {
+            throw new IllegalStateException("Запись об успехе требует транзакции импорта");
+        }
         Number id = (Number) em.createNativeQuery("""
                 INSERT INTO is_lab2_import_operation (account_id, status, added_count)
                 VALUES (?1, 'SUCCEEDED', ?2)
@@ -60,13 +64,14 @@ public class ImportHistoryService {
         return new ImportOperationDto(id.longValue(), ImportOperationDto.Status.SUCCEEDED, account.username(), count);
     }
 
-    @Transactional(Transactional.TxType.REQUIRES_NEW)
     public void recordFailure(Account account) {
-        em.createNativeQuery("""
-                INSERT INTO is_lab2_import_operation (account_id, status)
-                VALUES (?1, 'FAILED')
-                """)
-                .setParameter(1, account.id())
-                .executeUpdate();
+        transactions.run(() -> {
+            em.createNativeQuery("""
+                    INSERT INTO is_lab2_import_operation (account_id, status)
+                    VALUES (?1, 'FAILED')
+                    """)
+                    .setParameter(1, account.id())
+                    .executeUpdate();
+        });
     }
 }

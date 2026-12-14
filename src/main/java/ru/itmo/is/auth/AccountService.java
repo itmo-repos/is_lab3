@@ -1,11 +1,11 @@
 package ru.itmo.is.auth;
 
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import jakarta.transaction.Transactional;
 import org.bouncycastle.crypto.generators.Argon2BytesGenerator;
 import org.bouncycastle.crypto.params.Argon2Parameters;
+import ru.itmo.is.persistence.TransactionRunner;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -17,25 +17,28 @@ public class AccountService {
 
     private final SecureRandom random = new SecureRandom();
 
-    @PersistenceContext(unitName = "lab2")
+    @Inject
     EntityManager em;
 
-    @Transactional
+    @Inject
+    TransactionRunner transactions;
+
     public boolean register(String username, String password) {
         byte[] salt = new byte[16];
         random.nextBytes(salt);
         Account.Role role = "admin".equals(username) ? Account.Role.ADMIN : Account.Role.USER;
+        byte[] passwordHash = hash(password, salt);
 
-        return em.createNativeQuery("""
+        return transactions.run(() -> em.createNativeQuery("""
                 INSERT INTO is_lab2_account (username, salt, password_hash, role)
                 VALUES (?1, ?2, ?3, ?4)
                 ON CONFLICT (username) DO NOTHING
                 """)
                 .setParameter(1, username)
                 .setParameter(2, salt)
-                .setParameter(3, hash(password, salt))
+                .setParameter(3, passwordHash)
                 .setParameter(4, role.name())
-                .executeUpdate() == 1;
+                .executeUpdate() == 1);
     }
 
     public Account authenticate(String username, String password) {

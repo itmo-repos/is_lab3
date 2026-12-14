@@ -1,12 +1,12 @@
 package ru.itmo.is.repository;
 
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import java.util.List;
 
 public abstract class BaseRepository<T, ID> {
 
-    @PersistenceContext(unitName = "lab2")
+    @Inject
     protected EntityManager em;
 
     private final Class<T> entityClass;

@@ -1,22 +1,21 @@
 package ru.itmo.is.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.enterprise.event.Event;
 import jakarta.inject.Inject;
-import jakarta.transaction.Transactional;
 import jakarta.ws.rs.NotFoundException;
 import java.util.List;
 import java.util.Map;
 import ru.itmo.is.dto.LabWorkDetailsDto;
 import ru.itmo.is.dto.LabWorkDto;
 import ru.itmo.is.dto.PageDto;
-import ru.itmo.is.event.ChangedEvent;
+import ru.itmo.is.event.ChangeNotifier;
 import ru.itmo.is.exception.ConflictException;
 import ru.itmo.is.exception.FieldException;
 import ru.itmo.is.model.Coordinates;
 import ru.itmo.is.model.Discipline;
 import ru.itmo.is.model.LabWork;
 import ru.itmo.is.model.Person;
+import ru.itmo.is.persistence.TransactionRunner;
 import ru.itmo.is.repository.BaseRepository;
 import ru.itmo.is.repository.CoordinatesRepository;
 import ru.itmo.is.repository.DisciplineRepository;
@@ -27,6 +26,9 @@ import ru.itmo.is.repository.PersonRepository;
 public class LabWorkService {
 
     private static final int MAX_PAGE_SIZE = 100;
+
+    @Inject
+    TransactionRunner transactions;
 
     @Inject
     LabWorkRepository repository;
@@ -53,16 +55,17 @@ public class LabWorkService {
     UniquenessLock uniquenessLock;
 
     @Inject
-    Event<ChangedEvent> changes;
+    ChangeNotifier changes;
 
-    @Transactional
     public LabWorkDto create(LabWorkDto dto) {
-        uniquenessLock.acquire(UniquenessLock.Rule.DRAFT);
-        LabWork entity = new LabWork();
-        fill(entity, dto);
-        repository.save(entity);
-        changes.fire(new ChangedEvent("labwork"));
-        return toDto(entity);
+        return transactions.run(() -> {
+            uniquenessLock.acquire(UniquenessLock.Rule.DRAFT);
+            LabWork entity = new LabWork();
+            fill(entity, dto);
+            repository.save(entity);
+            changes.changed("labwork");
+            return toDto(entity);
+        });
     }
 
     public LabWorkDetailsDto get(Integer id) {
@@ -93,20 +96,22 @@ public class LabWorkService {
         return new PageDto<>(items, repository.count(filters), page, size);
     }
 
-    @Transactional
     public LabWorkDto update(Integer id, LabWorkDto dto) {
-        uniquenessLock.acquire(UniquenessLock.Rule.DRAFT);
-        LabWork entity = findOrThrow(id);
-        fill(entity, dto);
-        changes.fire(new ChangedEvent("labwork"));
-        return toDto(entity);
+        return transactions.run(() -> {
+            uniquenessLock.acquire(UniquenessLock.Rule.DRAFT);
+            LabWork entity = findOrThrow(id);
+            fill(entity, dto);
+            changes.changed("labwork");
+            return toDto(entity);
+        });
     }
 
-    @Transactional
     public void delete(Integer id) {
-        uniquenessLock.acquire(UniquenessLock.Rule.DRAFT);
-        repository.delete(findOrThrow(id));
-        changes.fire(new ChangedEvent("labwork"));
+        transactions.run(() -> {
+            uniquenessLock.acquire(UniquenessLock.Rule.DRAFT);
+            repository.delete(findOrThrow(id));
+            changes.changed("labwork");
+        });
     }
 
     void requireUniqueDraft(Integer id, Long authorId, Long disciplineId, Float minimalPoint) {

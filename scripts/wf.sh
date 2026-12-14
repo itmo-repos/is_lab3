@@ -13,6 +13,15 @@ case "${1:-}" in
         unset _JAVA_OPTIONS JAVA_TOOL_OPTIONS
         export JAVA_OPTS="-Xms64m -Xmx512m -XX:MetaspaceSize=96m -XX:MaxMetaspaceSize=256m"
 
+        database_env="$HOME/.config/is-lab3/database.env"
+        if [[ -f "$database_env" ]]; then
+            source "$database_env"
+        fi
+        : "${LAB3_JDBC_URL:?Задайте LAB3_JDBC_URL}"
+        : "${LAB3_DB_USER:?Задайте LAB3_DB_USER}"
+        : "${LAB3_DB_PASSWORD:?Задайте LAB3_DB_PASSWORD}"
+        export LAB3_JDBC_URL LAB3_DB_USER LAB3_DB_PASSWORD
+
         mkdir -p "$WF/standalone/log"
         nohup "$WF/bin/standalone.sh" -b 127.0.0.1 -bmanagement 127.0.0.1 \
             -Djboss.http.port="$PORT" \

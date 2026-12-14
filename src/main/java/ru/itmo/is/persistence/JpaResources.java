@@ -5,7 +5,9 @@ import com.zaxxer.hikari.HikariDataSource;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.enterprise.context.Initialized;
 import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.event.Observes;
 import jakarta.enterprise.inject.Disposes;
 import jakarta.enterprise.inject.Produces;
 import jakarta.persistence.EntityManager;
@@ -18,6 +20,10 @@ public class JpaResources {
 
     private HikariDataSource pool;
     private EntityManagerFactory factory;
+
+    // CDI создаёт bean и открывает пул при развёртывании приложения.
+    void start(@Observes @Initialized(ApplicationScoped.class) Object event) {
+    }
 
     @PostConstruct
     void open() {

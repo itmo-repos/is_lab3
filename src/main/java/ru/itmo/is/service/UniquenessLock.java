@@ -1,12 +1,10 @@
 package ru.itmo.is.service;
 
-import jakarta.annotation.Resource;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.transaction.Status;
-import jakarta.transaction.Synchronization;
-import jakarta.transaction.TransactionSynchronizationRegistry;
+import jakarta.inject.Inject;
 import java.util.Map;
 import java.util.concurrent.Semaphore;
+import ru.itmo.is.persistence.TransactionRunner;
 
 @ApplicationScoped
 public class UniquenessLock {
@@ -19,34 +17,11 @@ public class UniquenessLock {
             Rule.PERSON, new Semaphore(1, true)
     );
 
-    @Resource(lookup = "java:comp/TransactionSynchronizationRegistry")
-    TransactionSynchronizationRegistry transactions;
+    @Inject
+    TransactionRunner transactions;
 
     public void acquire(Rule rule) {
-        if (transactions.getTransactionStatus() != Status.STATUS_ACTIVE) {
-            throw new IllegalStateException("Для проверки уникальности нужна активная транзакция");
-        }
-        if (transactions.getResource(rule) != null) {
-            return;
-        }
-
         Semaphore permit = permits.get(rule);
-        permit.acquireUninterruptibly();
-        try {
-            transactions.registerInterposedSynchronization(new Synchronization() {
-                @Override
-                public void beforeCompletion() {
-                }
-
-                @Override
-                public void afterCompletion(int status) {
-                    permit.release();
-                }
-            });
-        } catch (RuntimeException e) {
-            permit.release();
-            throw e;
-        }
-        transactions.putResource(rule, Boolean.TRUE);
+        transactions.holdUntilCompletion(rule, permit::acquireUninterruptibly, permit::release);
     }
 }
