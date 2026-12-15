@@ -11,7 +11,9 @@ case "${1:-}" in
         fi
 
         unset _JAVA_OPTIONS JAVA_TOOL_OPTIONS
-        export JAVA_OPTS="-Xms64m -Xmx512m -XX:MetaspaceSize=96m -XX:MaxMetaspaceSize=256m"
+        # WildFly проверяет JDK отдельным вызовом java -version без JAVA_OPTS.
+        export JDK_JAVA_OPTIONS="${JDK_JAVA_OPTIONS:+$JDK_JAVA_OPTIONS }-Xmx128m"
+        export JAVA_OPTS="-Xms64m -Xmx512m -XX:MetaspaceSize=96m -XX:MaxMetaspaceSize=256m -XX:ActiveProcessorCount=2"
 
         database_env="$HOME/.config/is-lab3/database.env"
         if [[ -f "$database_env" ]]; then
@@ -40,7 +42,7 @@ case "${1:-}" in
         ;;
     stop)
         unset _JAVA_OPTIONS JAVA_TOOL_OPTIONS
-        export JAVA_OPTS="-Xms16m -Xmx128m"
+        export JAVA_OPTS="-Xms16m -Xmx128m -XX:ActiveProcessorCount=2 -XX:+UseSerialGC"
         "$WF/bin/jboss-cli.sh" --connect --controller="127.0.0.1:$((PORT + 1))" --command=":shutdown"
         ;;
 esac

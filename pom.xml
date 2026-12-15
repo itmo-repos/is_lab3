@@ -189,7 +189,7 @@
         </profile>
 
 
-        <!-- поднять wildfly -->
+        <!-- поднять SeaweedFS и WildFly -->
         <profile>
             <id>helios-start</id>
             <build>
@@ -215,7 +215,7 @@
             </build>
         </profile>
 
-        <!-- убить wildfly -->
+        <!-- остановить WildFly и SeaweedFS -->
         <profile>
             <id>helios-stop</id>
             <build>

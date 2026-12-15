@@ -5,10 +5,17 @@ WAR="${WAR:-target/is_lab2.war}"
 
 case "${1:-}" in
     start)
+        bash scripts/helios.sh s3-start
         ssh helios "PORT=$PORT bash -s -- start" < scripts/wf.sh
         ;;
     stop)
-        ssh helios "PORT=$PORT bash -s -- stop" < scripts/wf.sh
+        status=0
+        ssh helios "PORT=$PORT bash -s -- stop" < scripts/wf.sh || status=$?
+        bash scripts/helios.sh s3-stop || status=$?
+        exit "$status"
+        ;;
+    s3-start|s3-stop)
+        ssh helios "bash -s -- ${1#s3-}" < scripts/seaweedfs.sh
         ;;
     deploy)
         [[ -f "$WAR" ]] || { echo "Нет $WAR" >&2; exit 1; }
