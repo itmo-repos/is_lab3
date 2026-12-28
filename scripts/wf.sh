@@ -13,7 +13,7 @@ case "${1:-}" in
         unset _JAVA_OPTIONS JAVA_TOOL_OPTIONS
         # WildFly проверяет JDK отдельным вызовом java -version без JAVA_OPTS.
         export JDK_JAVA_OPTIONS="${JDK_JAVA_OPTIONS:+$JDK_JAVA_OPTIONS }-Xmx128m"
-        export JAVA_OPTS="-Xms64m -Xmx512m -XX:MetaspaceSize=96m -XX:MaxMetaspaceSize=256m -XX:ActiveProcessorCount=2"
+        export JAVA_OPTS="-Xms64m -Xmx512m -XX:MetaspaceSize=96m -XX:MaxMetaspaceSize=512m -XX:ActiveProcessorCount=2"
 
         database_env="$HOME/.config/is-lab3/database.env"
         if [[ -f "$database_env" ]]; then

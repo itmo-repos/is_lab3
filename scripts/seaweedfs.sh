@@ -24,7 +24,7 @@ run() {
     export GOMAXPROCS="${GOMAXPROCS:-2}"
 
     exec "$weed" mini -dir="$data" -ip=127.0.0.1 -ip.bind=127.0.0.1 \
-    -master.volumeSizeLimitMB=128 -volume.max=4 \
+    -master.volumeSizeLimitMB=128 -volume.max=0 \
     -s3.port="$port" -s3.port.grpc="$((port + 1))" \
     -master.port="$((port + 2))" -master.port.grpc="$((port + 3))" \
     -volume.port="$((port + 4))" -volume.port.grpc="$((port + 5))" \
