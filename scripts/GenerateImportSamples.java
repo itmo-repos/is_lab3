@@ -19,6 +19,10 @@ public class GenerateImportSamples {
         var draft = lab("Черновик", 5L, null, discipline, author);
 
         write(output, "success.ser", demoRecords());
+        write(output, "success2.ser", manualRecords());
+        write(output, "success3.ser", new LabWorkRecord[] {
+                lab("Пробная работа", 7L, 10F, null, person("Пётр Фомин", null))
+        });
         write(output, "invalid-second.ser", new LabWorkRecord[] {
                 draft, lab("Некорректные координаты", 578L, 12F, discipline, author)
         });
@@ -72,6 +76,48 @@ public class GenerateImportSamples {
                         "Кластеризация", "Оценка качества", "Визуализация результатов"}
         };
 
+        return buildRecords(disciplines, authors, topics, 0);
+    }
+
+    private static LabWorkRecord[] manualRecords() {
+        LabWorkRecord.Discipline[] disciplines = {
+                new LabWorkRecord.Discipline("Алгоритмы и структуры данных", 32, 6),
+                new LabWorkRecord.Discipline("Компьютерные сети", 36, 6),
+                new LabWorkRecord.Discipline("Программирование на Java", 28, 6),
+                new LabWorkRecord.Discipline("Компьютерная графика", 24, 6),
+                new LabWorkRecord.Discipline("Тестирование программ", 32, 6)
+        };
+        LabWorkRecord.Person[] authors = {
+                new LabWorkRecord.Person("Иван Лебедев", Color.GREEN, Color.BROWN,
+                        new LabWorkRecord.Location(112, 118L, "Северный корпус"), 176L, Country.USA),
+                new LabWorkRecord.Person("Мария Белова", Color.BLUE, Color.WHITE,
+                        new LabWorkRecord.Location(120, 125L, "Сетевой класс"), 166L, Country.UNITED_KINGDOM),
+                new LabWorkRecord.Person("Роман Павлов", Color.BROWN, null,
+                        new LabWorkRecord.Location(130, 142L, null), 183L, Country.USA),
+                new LabWorkRecord.Person("Софья Миронова", Color.BLUE, Color.BROWN, null,
+                        169L, Country.VATICAN),
+                new LabWorkRecord.Person("Артём Зайцев", Color.GREEN, null,
+                        new LabWorkRecord.Location(112, 118L, "Читальный зал"), 181L, Country.UNITED_KINGDOM),
+                new LabWorkRecord.Person("Вера Никитина", Color.BROWN, Color.BROWN,
+                        new LabWorkRecord.Location(147, 111L, "Медиатека"), 171L, Country.USA)
+        };
+        String[][] topics = {
+                {"Двоичный поиск", "Сортировка слиянием", "Хеш-таблицы",
+                        "Обход графа", "Кратчайшие пути", "Динамическое программирование"},
+                {"Адресация IPv4", "Разбиение на подсети", "Разрешение имён",
+                        "Анализ пакетов", "Передача дейтаграмм", "Установка TCP-соединения"},
+                {"Наследование классов", "Интерфейсы", "Коллекции",
+                        "Обработка исключений", "Потоки ввода-вывода", "Сериализация объектов"},
+                {"Построение отрезков", "Заливка областей", "Преобразование координат",
+                        "Перспективная проекция", "Наложение текстур", "Модели освещения"},
+                {"Классы эквивалентности", "Граничные значения", "Модульные тесты",
+                        "Тестовые двойники", "Интеграционные тесты", "Нагрузочные испытания"}
+        };
+        return buildRecords(disciplines, authors, topics, 200);
+    }
+
+    private static LabWorkRecord[] buildRecords(LabWorkRecord.Discipline[] disciplines,
+                                                LabWorkRecord.Person[] authors, String[][] topics, long xOffset) {
         LabWorkRecord[] records = new LabWorkRecord[disciplines.length * authors.length];
         Difficulty[] difficulties = Difficulty.values();
         for (int group = 0; group < disciplines.length; group++) {
@@ -82,7 +128,7 @@ public class GenerateImportSamples {
                 Long qualities = i % 4 == 0 ? null : 1L + i % 9;
                 records[i] = new LabWorkRecord(topic, "Практическая работа по теме «" + topic + "».",
                         difficulties[(group + author) % difficulties.length], point, qualities,
-                        new LabWorkRecord.Coordinates(group * 24L + author * 3L - 38,
+                        new LabWorkRecord.Coordinates(xOffset + group * 24L + author * 3L - 38,
                                 (group - 2) * 20.0 + author * (1.5 + group)),
                         i == records.length - 1 ? null : disciplines[group], authors[author]);
             }
