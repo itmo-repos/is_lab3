@@ -1,12 +1,12 @@
-INSERT INTO is_lab2_coordinates (id, x, y) VALUES (901, 101, 0);
+INSERT INTO is_lab3_coordinates (id, x, y) VALUES (901, 101, 0);
 
-INSERT INTO is_lab2_person (id, name, eye_color, height, nationality)
+INSERT INTO is_lab3_person (id, name, eye_color, height, nationality)
 VALUES (901, 'JMeter author', 'GREEN', 170, 'USA');
 
-INSERT INTO is_lab2_discipline (id, name, practice_hours, labs_count)
+INSERT INTO is_lab3_discipline (id, name, practice_hours, labs_count)
 VALUES (901, 'JMeter discipline', 10, 4);
 
-INSERT INTO is_lab2_lab_work (id, name, coordinates_id, description, difficulty, discipline_id, minimal_point, author_id)
+INSERT INTO is_lab3_lab_work (id, name, coordinates_id, description, difficulty, discipline_id, minimal_point, author_id)
 VALUES
     (901, 'Общая работа', 901, 'JMeter', 'HARD', 901, 10, 901),
     (902, 'На удаление', 901, 'JMeter', 'HARD', 901, 10, 901),

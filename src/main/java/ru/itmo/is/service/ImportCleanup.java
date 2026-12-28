@@ -55,7 +55,7 @@ public class ImportCleanup {
         try {
             transactions.run(() -> {
                 List<?> keys = em.createNativeQuery("""
-                        SELECT file_key FROM is_lab2_import_operation
+                        SELECT file_key FROM is_lab3_import_operation
                         WHERE id = ?1 AND status = 'PENDING'
                         FOR UPDATE
                         """).setParameter(1, id).getResultList();
@@ -99,7 +99,7 @@ public class ImportCleanup {
 
     private boolean recoverOne() {
         List<?> rows = em.createNativeQuery("""
-                SELECT id, file_key FROM is_lab2_import_operation
+                SELECT id, file_key FROM is_lab3_import_operation
                 WHERE status IN ('PENDING', 'FAILED') AND file_key IS NOT NULL
                   AND cleanup_after <= CURRENT_TIMESTAMP
                 ORDER BY cleanup_after, id
@@ -117,7 +117,7 @@ public class ImportCleanup {
 
     private void markFailed(long id, boolean keepKey) {
         em.createNativeQuery("""
-                UPDATE is_lab2_import_operation
+                UPDATE is_lab3_import_operation
                 SET status = 'FAILED',
                     file_key = CASE WHEN ?2 THEN file_key ELSE NULL END,
                     cleanup_after = CURRENT_TIMESTAMP + INTERVAL '1 minute'

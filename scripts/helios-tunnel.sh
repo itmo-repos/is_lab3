@@ -7,7 +7,7 @@ S3_PORT="${LAB3_S3_PORT:-46710}"
 FILER_PORT=$((S3_PORT + 6))
 LOCAL_FILER_PORT="${LOCAL_FILER_PORT:-8888}"
 
-echo "Приложение:     http://localhost:$LOCAL_PORT/is_lab2/"
+echo "Приложение:     http://localhost:$LOCAL_PORT/is_lab3/"
 echo "Консоль WildFly: http://localhost:9990/"
 echo "SeaweedFS Filer: http://localhost:$LOCAL_FILER_PORT/buckets/lab3-imports/"
 echo "Ctrl+C для остановки."

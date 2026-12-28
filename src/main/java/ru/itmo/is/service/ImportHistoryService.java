@@ -25,8 +25,8 @@ public class ImportHistoryService {
         String sql = """
                 SELECT operation.id, operation.status, account.username, operation.added_count,
                        operation.status = 'SUCCEEDED' AND operation.file_key IS NOT NULL
-                FROM is_lab2_import_operation operation
-                JOIN is_lab2_account account ON account.id = operation.account_id
+                FROM is_lab3_import_operation operation
+                JOIN is_lab3_account account ON account.id = operation.account_id
                 WHERE operation.status <> 'PENDING'
                 """;
         if (!admin) {
@@ -57,7 +57,7 @@ public class ImportHistoryService {
         boolean admin = account.role() == Account.Role.ADMIN;
         String sql = """
                 SELECT file_key
-                FROM is_lab2_import_operation
+                FROM is_lab3_import_operation
                 WHERE id = ?1 AND status = 'SUCCEEDED' AND file_key IS NOT NULL
                 """;
         if (!admin) {
@@ -73,7 +73,7 @@ public class ImportHistoryService {
 
     public long reserve(Account account, String key) {
         return transactions.run(() -> ((Number) em.createNativeQuery("""
-                INSERT INTO is_lab2_import_operation (account_id, status, file_key)
+                INSERT INTO is_lab3_import_operation (account_id, status, file_key)
                 VALUES (?1, 'PENDING', ?2)
                 RETURNING id
                 """)
@@ -84,7 +84,7 @@ public class ImportHistoryService {
 
     public void lockPending(long id) {
         List<?> rows = em.createNativeQuery("""
-                SELECT id FROM is_lab2_import_operation
+                SELECT id FROM is_lab3_import_operation
                 WHERE id = ?1 AND status = 'PENDING'
                 FOR UPDATE
                 """)
@@ -97,7 +97,7 @@ public class ImportHistoryService {
 
     public ImportOperationDto recordSuccess(Account account, long id, int count) {
         int updated = em.createNativeQuery("""
-                UPDATE is_lab2_import_operation
+                UPDATE is_lab3_import_operation
                 SET status = 'SUCCEEDED', added_count = ?2
                 WHERE id = ?1 AND status = 'PENDING'
                 """)
@@ -113,7 +113,7 @@ public class ImportHistoryService {
     public void recordFailure(Account account) {
         transactions.run(() -> {
             em.createNativeQuery("""
-                    INSERT INTO is_lab2_import_operation (account_id, status)
+                    INSERT INTO is_lab3_import_operation (account_id, status)
                     VALUES (?1, 'FAILED')
                     """)
                     .setParameter(1, account.id())

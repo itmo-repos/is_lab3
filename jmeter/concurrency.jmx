@@ -5,6 +5,8 @@
       <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
         <collectionProp name="Arguments.arguments"/>
       </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
     </TestPlan>
     <hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Два пользователя">
@@ -18,7 +20,7 @@
         </elementProp>
       </ThreadGroup>
       <hashTree>
-        <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults">
+        <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults" enabled="true">
           <intProp name="HTTPSampler.connect_timeout">5000</intProp>
           <intProp name="HTTPSampler.response_timeout">20000</intProp>
           <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
@@ -30,13 +32,13 @@
           <stringProp name="HTTPSampler.implementation"></stringProp>
         </ConfigTestElement>
         <hashTree/>
-        <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="HTTP Cookie Manager">
+        <CookieManager guiclass="CookiePanel" testclass="CookieManager" testname="HTTP Cookie Manager" enabled="true">
           <collectionProp name="CookieManager.cookies"/>
           <boolProp name="CookieManager.clearEachIteration">false</boolProp>
           <boolProp name="CookieManager.controlledByThreadGroup">false</boolProp>
         </CookieManager>
         <hashTree/>
-        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
           <collectionProp name="HeaderManager.headers">
             <elementProp name="" elementType="Header">
               <stringProp name="Header.name">X-Lab-Request</stringProp>
@@ -45,7 +47,7 @@
           </collectionProp>
         </HeaderManager>
         <hashTree/>
-        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="Пользователи">
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="Пользователи" enabled="true">
           <stringProp name="filename">users.csv</stringProp>
           <stringProp name="fileEncoding">UTF-8</stringProp>
           <stringProp name="delimiter">,</stringProp>
@@ -57,8 +59,8 @@
           <boolProp name="quotedData">false</boolProp>
         </CSVDataSet>
         <hashTree/>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Регистрация">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/auth/register</stringProp>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Регистрация" enabled="true">
+          <stringProp name="HTTPSampler.path">/is_lab3/api/auth/register</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
@@ -73,7 +75,7 @@
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
             <collectionProp name="HeaderManager.headers">
               <elementProp name="" elementType="Header">
                 <stringProp name="Header.name">Content-Type</stringProp>
@@ -82,7 +84,7 @@
             </collectionProp>
           </HeaderManager>
           <hashTree/>
-          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Код 201">
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Код 201" enabled="true">
             <collectionProp name="Asserion.test_strings">
               <stringProp name="49587">201</stringProp>
             </collectionProp>
@@ -93,8 +95,8 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Вход">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/auth/login</stringProp>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Вход" enabled="true">
+          <stringProp name="HTTPSampler.path">/is_lab3/api/auth/login</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
@@ -129,8 +131,8 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Создать координаты">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/coordinates</stringProp>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Создать координаты" enabled="true">
+          <stringProp name="HTTPSampler.path">/is_lab3/api/coordinates</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
@@ -145,7 +147,7 @@
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
             <collectionProp name="HeaderManager.headers">
               <elementProp name="" elementType="Header">
                 <stringProp name="Header.name">Content-Type</stringProp>
@@ -154,19 +156,19 @@
             </collectionProp>
           </HeaderManager>
           <hashTree/>
-          <SyncTimer guiclass="TestBeanGUI" testclass="SyncTimer" testname="Дождаться второго потока">
+          <SyncTimer guiclass="TestBeanGUI" testclass="SyncTimer" testname="Дождаться второго потока" enabled="true">
             <intProp name="groupSize">2</intProp>
             <longProp name="timeoutInMs">5000</longProp>
           </SyncTimer>
           <hashTree/>
-          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Запомнить id">
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Запомнить id" enabled="true">
             <stringProp name="JSONPostProcessor.referenceNames">ownId</stringProp>
             <stringProp name="JSONPostProcessor.jsonPathExprs">$.id</stringProp>
             <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
             <stringProp name="JSONPostProcessor.defaultValues">missing</stringProp>
           </JSONPostProcessor>
           <hashTree/>
-          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Код 201">
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Код 201" enabled="true">
             <collectionProp name="Asserion.test_strings">
               <stringProp name="49587">201</stringProp>
             </collectionProp>
@@ -178,7 +180,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Изменить координаты" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/coordinates/${ownId}</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/coordinates/${ownId}</stringProp>
           <stringProp name="HTTPSampler.method">PUT</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
@@ -213,8 +215,8 @@
           </ResponseAssertion>
           <hashTree/>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Проверить координаты">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/coordinates/${ownId}</stringProp>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Проверить координаты" enabled="true">
+          <stringProp name="HTTPSampler.path">/is_lab3/api/coordinates/${ownId}</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -223,7 +225,7 @@
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Код 200">
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Код 200" enabled="true">
             <collectionProp name="Asserion.test_strings">
               <stringProp name="49586">200</stringProp>
             </collectionProp>
@@ -233,7 +235,7 @@
             <stringProp name="Assertion.custom_message"></stringProp>
           </ResponseAssertion>
           <hashTree/>
-          <JMESPathAssertion guiclass="JMESPathAssertionGui" testclass="JMESPathAssertion" testname="y = 2.0">
+          <JMESPathAssertion guiclass="JMESPathAssertionGui" testclass="JMESPathAssertion" testname="y = 2.0" enabled="true">
             <stringProp name="JMES_PATH">y</stringProp>
             <stringProp name="EXPECTED_VALUE">2.0</stringProp>
             <boolProp name="JSONVALIDATION">true</boolProp>
@@ -244,7 +246,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Удалить координаты" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/coordinates/${ownId}</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/coordinates/${ownId}</stringProp>
           <stringProp name="HTTPSampler.method">DELETE</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -274,7 +276,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Проверить удаление координат" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/coordinates/${ownId}</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/coordinates/${ownId}</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -295,7 +297,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Прочитать общую работу" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/labworks/901</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/labworks/901</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -316,7 +318,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Изменить общую работу" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/labworks/901</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/labworks/901</stringProp>
           <stringProp name="HTTPSampler.method">PUT</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
@@ -357,7 +359,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Проверить общую работу" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/labworks/901</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/labworks/901</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -392,7 +394,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Удалить общую работу" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/labworks/902</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/labworks/902</stringProp>
           <stringProp name="HTTPSampler.method">DELETE</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -427,7 +429,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Проверить удаление работы" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/labworks/902</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/labworks/902</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -453,7 +455,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Понизить сложность 903" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/special/labworks/903/decrease-difficulty?steps=1</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/special/labworks/903/decrease-difficulty?steps=1</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -479,7 +481,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Проверить сложность 903" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/labworks/903</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/labworks/903</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -515,7 +517,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Понизить сложность 904" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/special/labworks/904/decrease-difficulty?steps=1</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/special/labworks/904/decrease-difficulty?steps=1</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -541,7 +543,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Проверить сложность 904" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/labworks/904</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/labworks/904</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -577,7 +579,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Понизить сложность 905" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/special/labworks/905/decrease-difficulty?steps=1</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/special/labworks/905/decrease-difficulty?steps=1</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -591,7 +593,7 @@
             <longProp name="timeoutInMs">5000</longProp>
           </SyncTimer>
           <hashTree/>
-          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Код 200">
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Код 200" enabled="true">
             <collectionProp name="Asserion.test_strings">
               <stringProp name="49586">200</stringProp>
             </collectionProp>
@@ -603,7 +605,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Проверить сложность 905" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/labworks/905</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/labworks/905</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -617,7 +619,7 @@
             <longProp name="timeoutInMs">5000</longProp>
           </SyncTimer>
           <hashTree/>
-          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Код 200">
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Код 200" enabled="true">
             <collectionProp name="Asserion.test_strings">
               <stringProp name="49586">200</stringProp>
             </collectionProp>
@@ -627,7 +629,7 @@
             <stringProp name="Assertion.custom_message"></stringProp>
           </ResponseAssertion>
           <hashTree/>
-          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Сложность VERY_HARD">
+          <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Сложность VERY_HARD" enabled="true">
             <collectionProp name="Asserion.test_strings">
               <stringProp name="1503816361">&quot;difficulty&quot;\s*:\s*&quot;VERY_HARD&quot;</stringProp>
             </collectionProp>
@@ -639,7 +641,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Создать черновик" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/labworks</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/labworks</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
@@ -680,7 +682,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Один черновик" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/labworks?name=JMeter%20draft</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/labworks?name=JMeter%20draft</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -715,7 +717,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Создать локацию" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/locations</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/locations</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
@@ -756,7 +758,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Одна локация" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/locations</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/locations</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -791,7 +793,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Создать человека" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/persons</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/persons</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
@@ -832,7 +834,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Один человек" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/persons</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/persons</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -867,7 +869,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Загрузить .ser" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/imports</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/imports</stringProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <elementProp name="HTTPsampler.Files" elementType="HTTPFileArgs">
@@ -902,7 +904,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Проверить историю" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/imports</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/imports</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -964,7 +966,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Импортированные работы" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/labworks?size=100</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/labworks?size=100</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -1003,7 +1005,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Откат автора" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/persons</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/persons</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -1033,7 +1035,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Откат дисциплины" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/disciplines</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/disciplines</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -1063,7 +1065,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Откат координат" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/coordinates</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/coordinates</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
@@ -1093,7 +1095,7 @@
           <hashTree/>
         </hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Откат локации" enabled="true">
-          <stringProp name="HTTPSampler.path">/is_lab2/api/locations</stringProp>
+          <stringProp name="HTTPSampler.path">/is_lab3/api/locations</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
           <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>

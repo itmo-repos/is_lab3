@@ -30,7 +30,7 @@ public class AccountService {
         byte[] passwordHash = hash(password, salt);
 
         return transactions.run(() -> em.createNativeQuery("""
-                INSERT INTO is_lab2_account (username, salt, password_hash, role)
+                INSERT INTO is_lab3_account (username, salt, password_hash, role)
                 VALUES (?1, ?2, ?3, ?4)
                 ON CONFLICT (username) DO NOTHING
                 """)
@@ -44,7 +44,7 @@ public class AccountService {
     public Account authenticate(String username, String password) {
         List<?> accounts = em.createNativeQuery("""
                 SELECT id, role, salt, password_hash
-                FROM is_lab2_account WHERE username = ?1
+                FROM is_lab3_account WHERE username = ?1
                 """)
                 .setParameter(1, username)
                 .getResultList();
